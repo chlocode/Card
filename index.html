@@ -156,11 +156,25 @@ async function buildCard() {
   // Details
   text(FULL, 1019, 96, 40, 540, 400, 'right');
   text(ME.role, 1014, 144, 26, 540, 700, 'right');
-  text(ME.email, 476, 357, 21, 300);
-  text(ME.website, 476, 421, 21, 300);
-  text(ME.phone, 476, 483, 21, 300);
-  text(ME.address, 476, 537, 21, 540);
-
+    // Contact details with icons
+  const icons = [
+    'M3 5h18v14H3zM3 6l9 7 9-7',
+    'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12a4 9 0 1 0 8 0a4 9 0 1 0-8 0M3 12h18',
+    'M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z',
+    'M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12zM9.5 9a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0'
+  ];
+  [[ME.email, 357, 270], [ME.website, 421, 270], [ME.phone, 483, 270], [ME.address, 537, 510]]
+    .forEach(([value, y, max], i) => {
+      g.save();
+      g.translate(476, y - 17);
+      g.scale(20 / 24, 20 / 24);
+      g.strokeStyle = '#1D2729';
+      g.lineWidth = 2;
+      g.lineJoin = 'round';
+      g.stroke(new Path2D(icons[i]));
+      g.restore();
+      text(value, 508, y, 21, max);
+    });
   // QR code back to this page
   new QRCode($('qr'), {text: PAGE, width: 392, height: 392, correctLevel: QRCode.CorrectLevel.M});
   g.drawImage($('qr').querySelector('canvas'), 800, 283, 196, 196);
