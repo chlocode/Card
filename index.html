@@ -7,29 +7,29 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff;color:#1D2729;font-family:'DM Sans',sans-serif;overflow-x:hidden}
-main{width:100%;max-width:480px;align-self:flex-start;animation:flipIn .6s ease-out 2.8s backwards}
-.photo{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.info{padding:24px;display:flex;flex-direction:column;gap:28px}
+body{margin:0;padding:16px;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F2F3F5;color:#1D2729;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+main{width:100%;max-width:480px;background:#fff;border:1px solid #E0E2E6;border-radius:20px;box-shadow:0 12px 32px #0000001f;animation:flipIn .6s ease-out 2.8s backwards}
+.photo{display:block;width:calc(100% - 32px);margin:16px;aspect-ratio:1;object-fit:cover;padding:7px;border:2px solid #CADEDF;border-radius:16px}
+.info{padding:8px 20px 24px;display:flex;flex-direction:column;gap:24px}
 .head{text-align:right}
-h1{margin:0 0 6px;font-size:28px;font-weight:400}
-.role{font-weight:700}
-.details a,.details div{display:block;padding:10px 0;color:#1D2729;text-decoration:none;overflow-wrap:anywhere}
+h1{margin:0 0 6px;font-size:26px;font-weight:400}
+.role{font-weight:700;color:#386642}
+.details a,.details div{display:block;padding:8px 0;color:#1D2729;text-decoration:none;overflow-wrap:anywhere}
 .buttons{display:flex;flex-direction:column;gap:12px}
 button{min-height:50px;border:0;border-radius:40px;background:#386642;color:#fff;font:400 16px 'DM Sans',sans-serif}
 
-/* Wide screens: side-by-side card */
+/* Wide screens */
 @media (orientation:landscape){
-  main{container-type:inline-size;align-self:center;max-width:min(1050px,175vh);aspect-ratio:1050/600;display:flex}
-  .photo{width:43.2%;height:100%;aspect-ratio:auto}
-  .info{flex:1;position:relative;padding:0}
-  .head{position:absolute;top:10%;right:5%}
-  h1{font-size:3.7cqw;white-space:nowrap}
-  .role{font-size:2.4cqw}
-  .details{position:absolute;left:3.5%;bottom:6%;font-size:2cqw}
-  .details a,.details div{padding:1cqw 0}
-  .buttons{position:absolute;right:5%;bottom:13%;width:36%;gap:1.3cqw}
-  button{min-height:0;height:5cqw;font-size:1.7cqw}
+  main{container-type:inline-size;max-width:min(1050px,calc((100vh - 32px) * 1.75));aspect-ratio:1050/600;display:flex}
+  .photo{flex:none;width:38cqw;height:49cqw;aspect-ratio:auto;margin:auto 0 auto 4cqw;padding:.8cqw}
+  .info{flex:1;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;column-gap:1cqw;padding:6cqw 4cqw 6cqw 3cqw}
+  .head{grid-column:1 / -1}
+  h1{font-size:3.6cqw}
+  .role{font-size:2.3cqw}
+  .details{font-size:1.8cqw}
+  .details a,.details div{padding:.9cqw 0}
+  .buttons{width:19cqw;justify-content:space-between;gap:0;padding:.5cqw 0}
+  button{min-height:0;height:4.6cqw;font-size:1.55cqw}
 }
 
 #intro{position:fixed;inset:0;background:#1D2729;z-index:9;overflow:hidden;animation:flipOut .6s ease-in 2.2s forwards}
@@ -42,6 +42,13 @@ button{min-height:50px;border:0;border-radius:40px;background:#386642;color:#fff
 @keyframes flipIn{from{transform:perspective(1200px) rotateY(-90deg)}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}main{animation:none}}
 #qr{display:none}
+/* Contact icons */
+#email,#web,#call,#address{display:flex;align-items:center;gap:.6em}
+#email::before,#web::before,#call::before,#address::before{content:"";flex:none;width:1.15em;height:1.15em;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+#email{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 5h18v14H3zM3 6l9 7 9-7'/%3E%3C/svg%3E")}
+#web{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='9'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E")}
+#call{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z'/%3E%3C/svg%3E")}
+#address{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z'/%3E%3Ccircle cx='12' cy='9' r='2.5'/%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
