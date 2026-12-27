@@ -6,20 +6,34 @@
 <title>MTC Network</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--green:#386642;--cream:#FFEBCC;--plat:#CADEDF;--ox:#1D2729}
 *{box-sizing:border-box}
-body{margin:0;background:var(--green);font-family:'DM Sans',sans-serif;color:var(--ox);overflow-x:hidden}
-main{max-width:420px;margin:auto;padding:20px;display:flex;flex-direction:column;gap:14px;animation:flipIn .6s ease-out 2.8s backwards}
-.logo{width:110px;align-self:center}
-.photo{width:100%;height:360px;object-fit:cover;border-radius:16px}
-.box{background:var(--cream);border-radius:16px;padding:18px}
-h1{margin:0 0 4px;font-size:28px}
-.row{display:flex;gap:10px}
-button,.btn{flex:1;min-height:52px;border:0;border-radius:12px;font:700 16px 'DM Sans',sans-serif;background:var(--plat);color:var(--ox);display:flex;align-items:center;justify-content:center;text-decoration:none}
-.dark{background:var(--ox);color:var(--cream)}
-.box a{display:block;padding:8px 0;color:var(--green);overflow-wrap:anywhere}
-#intro{position:fixed;inset:0;background:var(--ox);z-index:9;overflow:hidden;animation:flipOut .6s ease-in 2.2s forwards}
-#intro img{position:absolute;left:50%;width:min(72vw,320px);margin-left:calc(min(72vw,320px)/-2);border-radius:14px;box-shadow:0 10px 30px #0008;animation:fall 1s ease-out backwards}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff;color:#1D2729;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+main{width:100%;max-width:480px;align-self:flex-start;animation:flipIn .6s ease-out 2.8s backwards}
+.photo{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.info{padding:24px;display:flex;flex-direction:column;gap:28px}
+.head{text-align:right}
+h1{margin:0 0 6px;font-size:28px;font-weight:400}
+.role{font-weight:700}
+.details a,.details div{display:block;padding:10px 0;color:#1D2729;text-decoration:none;overflow-wrap:anywhere}
+.buttons{display:flex;flex-direction:column;gap:12px}
+button{min-height:50px;border:0;border-radius:40px;background:#386642;color:#fff;font:400 16px 'DM Sans',sans-serif}
+
+/* Wide screens: side-by-side card */
+@media (orientation:landscape){
+  main{container-type:inline-size;align-self:center;max-width:min(1050px,175vh);aspect-ratio:1050/600;display:flex}
+  .photo{width:43.2%;height:100%;aspect-ratio:auto}
+  .info{flex:1;position:relative;padding:0}
+  .head{position:absolute;top:10%;right:5%}
+  h1{font-size:3.7cqw;white-space:nowrap}
+  .role{font-size:2.4cqw}
+  .details{position:absolute;left:3.5%;bottom:6%;font-size:2cqw}
+  .details a,.details div{padding:1cqw 0}
+  .buttons{position:absolute;right:5%;bottom:13%;width:36%;gap:1.3cqw}
+  button{min-height:0;height:5cqw;font-size:1.7cqw}
+}
+
+#intro{position:fixed;inset:0;background:#1D2729;z-index:9;overflow:hidden;animation:flipOut .6s ease-in 2.2s forwards}
+#intro img{position:absolute;left:50%;width:min(80vw,360px);margin-left:calc(min(80vw,360px)/-2);border-radius:14px;box-shadow:0 10px 30px #0008;animation:fall 1s ease-out backwards}
 #intro img:nth-child(1){top:12%;rotate:-14deg}
 #intro img:nth-child(2){top:39%;rotate:9deg;animation-delay:.3s}
 #intro img:nth-child(3){top:66%;rotate:-6deg;animation-delay:.6s}
@@ -34,20 +48,20 @@ button,.btn{flex:1;min-height:52px;border:0;border-radius:12px;font:700 16px 'DM
 <div id="intro"><img src="cover.jpg" alt=""><img src="cover.jpg" alt=""><img src="cover.jpg" alt=""></div>
 
 <main>
-  <img class="logo" src="logo.jpg" alt="MTC Network">
-  <img class="photo" src="photo.jpg" alt="" onerror="this.remove()">
-  <div class="box"><h1 id="name"></h1><div id="role"></div></div>
-  <div class="row">
-    <button id="save">Save contact</button>
-    <button class="dark" onclick="alert('Exchange contact is coming soon.')">Exchange contact</button>
-  </div>
-  <div class="box">
-    <a id="email"></a>
-    <a id="web"></a>
-  </div>
-  <div class="row">
-    <a class="btn" id="call">Call</a>
-    <button class="dark" id="image">Save card as image</button>
+  <img class="photo" src="photo.jpg" alt="">
+  <div class="info">
+    <div class="head"><h1 id="name"></h1><div class="role" id="role"></div></div>
+    <div class="details">
+      <a id="email"></a>
+      <a id="web"></a>
+      <a id="call"></a>
+      <div id="address"></div>
+    </div>
+    <div class="buttons">
+      <button id="save">Save contact</button>
+      <button onclick="alert('Exchange contact is coming soon.')">Exchange contact</button>
+      <button id="image">Save card as image</button>
+    </div>
   </div>
 </main>
 <div id="qr"></div>
@@ -59,10 +73,12 @@ const ME = {
   last: 'Alafegha-Quakumey',
   role: 'Producer',
   org: 'MTC Network',
-  email: 'you@example.com',
-  website: 'www.example.com',
-  phone: '+233 00 000 0000'
+  email: 'chloe@mtc-network.com',
+  website: 'www.mtc-network.com',
+  phone: '+233201957172',
+  address: '14 Jungle Avenue, East Legon'
 };
+const TAGLINE = 'Your home for family transformation…';
 
 const $ = id => document.getElementById(id);
 const FULL = ME.first + ' ' + ME.last;
@@ -70,12 +86,14 @@ const PAGE = location.origin + location.pathname;
 const site = 'https://' + ME.website.replace(/^https?:\/\//, '');
 
 $('name').textContent = FULL;
-$('role').textContent = ME.role + ' · ' + ME.org;
+$('role').textContent = ME.role + ' | ' + ME.org;
 $('email').textContent = ME.email;
 $('email').href = 'mailto:' + ME.email;
 $('web').textContent = ME.website;
-$('web').href = site;
+$('web').href = site + '/about';
+$('call').textContent = ME.phone;
 $('call').href = 'tel:' + ME.phone.replace(/\s/g, '');
+$('address').textContent = ME.address;
 
 function download(blob, filename) {
   const a = document.createElement('a');
@@ -91,66 +109,58 @@ $('save').onclick = () => {
     `N:${ME.last};${ME.first};;;`, `FN:${FULL}`,
     `ORG:${ME.org}`, `TITLE:${ME.role}`,
     `TEL;TYPE=CELL:${ME.phone}`, `EMAIL:${ME.email}`,
+    `ADR;TYPE=WORK:;;${ME.address.replace(/,/g, '\\,')};;;;`,
     `URL:${site}`, `URL:${PAGE}`, 'END:VCARD'].join('\r\n');
   download(new Blob([vcf], {type: 'text/vcard'}), 'contact.vcf');
 };
 
-// Draws the two-sided card: pattern on the left, details on the right
-function drawCard() {
+// Card image: drawn in code with brand colours and DM Sans
+let cardBlob;
+const logo = new Image();
+logo.src = 'logo.jpg';
+
+async function buildCard() {
+  await Promise.all([
+    logo.decode(),
+    document.fonts.load("400 40px 'DM Sans'"),
+    document.fonts.load("700 40px 'DM Sans'")
+  ]);
+
   const c = document.createElement('canvas');
-  c.width = 1512; c.height = 834;
+  c.width = 2100; c.height = 1200;
   const g = c.getContext('2d');
-  const G = '#386642', C = '#FFEBCC', P = '#CADEDF', O = '#1D2729', W = '#fff';
-  const rect = (x, y, w, h, f) => { g.fillStyle = f; g.fillRect(x, y, w, h); };
-  rect(0, 0, 1512, 834, O);
+  g.scale(2, 2); // draw on a 1050 x 600 layout
 
-  // Frame and triangle borders
-  rect(51, 53, 518, 746, W);
-  rect(55, 105, 510, 636, O);
-  [100, 794].forEach(base => {
-    g.fillStyle = O;
-    for (let x = 57; x < 550; x += 51) {
-      g.beginPath(); g.moveTo(x, base); g.lineTo(x + 23, base - 43); g.lineTo(x + 46, base); g.fill();
-    }
-  });
-
-  // Afrihaus grid: [shape, row, colour]
-  const A = [['d',0,G],['u',1,C],['t',2,W],['d',4,C],['u',5,G],['t',6,W],['d',8,G],['u',9,C]];
-  const B = [['d',0,C],['c',1,P],['u',3,C],['c',4,P],['d',6,G],['c',7,P],['u',9,G]];
-  [A, B, A, B].forEach((col, i) => col.forEach(([s, r, f]) => {
-    const x = 73 + i * 120, y = 125 + r * 60, m = x + 60;
-    g.fillStyle = f; g.beginPath();
-    if (s === 'd') g.arc(m, y, 60, 0, Math.PI);
-    if (s === 'u') g.arc(m, y + 60, 60, Math.PI, 2 * Math.PI);
-    if (s === 'c') g.arc(m, y + 60, 60, 0, 2 * Math.PI);
-    if (s === 't') { g.moveTo(x, y + 120); g.lineTo(m, y); g.lineTo(x + 120, y + 120); }
-    g.fill();
-  }));
-
-  // Details
-  const text = (t, x, y, size, max, align = 'left', f = C) => {
-    g.fillStyle = f; g.textAlign = align;
-    g.font = `400 ${size}px 'DM Sans', sans-serif`;
+  const text = (t, x, y, size, max, weight = 400, align = 'left', colour = '#1D2729') => {
+    g.fillStyle = colour;
+    g.textAlign = align;
+    g.font = `${weight} ${size}px 'DM Sans', sans-serif`;
     g.fillText(t, x, y, max);
   };
-  text(FULL, 1470, 112, 52, 800, 'right');
-  text(ME.role, 1470, 200, 40, 800, 'right');
-  text(ME.email, 700, 528, 32, 330);
-  text(ME.website, 700, 648, 32, 330);
-  text(ME.phone, 700, 764, 32, 330);
+
+  // Green panel with logo and tagline
+  g.fillStyle = '#386642';
+  g.fillRect(0, 0, 441, 600);
+  g.drawImage(logo, -84, 0, 601, 601);
+  g.fillStyle = '#fff';
+  g.fillRect(441, 0, 609, 600);
+  text(TAGLINE, 220, 537, 21, 400, 400, 'center', '#FFEBCC');
+
+  // Details
+  text(FULL, 1019, 96, 40, 540, 400, 'right');
+  text(ME.role, 1014, 144, 26, 540, 700, 'right');
+  text(ME.email, 476, 357, 21, 300);
+  text(ME.website, 476, 421, 21, 300);
+  text(ME.phone, 476, 483, 21, 300);
+  text(ME.address, 476, 537, 21, 540);
 
   // QR code back to this page
-  new QRCode($('qr'), {text: PAGE, width: 380, height: 380, correctLevel: QRCode.CorrectLevel.M});
-  rect(1050, 356, 424, 424, W);
-  g.drawImage($('qr').querySelector('canvas'), 1072, 378, 380, 380);
-  return c;
-}
+  new QRCode($('qr'), {text: PAGE, width: 392, height: 392, correctLevel: QRCode.CorrectLevel.M});
+  g.drawImage($('qr').querySelector('canvas'), 800, 283, 196, 196);
 
-// Prepare the image early so the phone's share sheet opens on tap
-let cardBlob;
-document.fonts.load("400 40px 'DM Sans'")
-  .catch(() => {})
-  .then(() => drawCard().toBlob(b => cardBlob = b, 'image/png'));
+  c.toBlob(b => cardBlob = b, 'image/png');
+}
+buildCard().catch(e => console.error('Card image failed', e));
 
 $('image').onclick = async () => {
   if (!cardBlob) return;
