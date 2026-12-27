@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MTC Network</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#386642;--cream:#FFEBCC;--plat:#CADEDF;--ox:#1D2729}
+*{box-sizing:border-box}
+body{margin:0;background:var(--green);font-family:'DM Sans',sans-serif;color:var(--ox);overflow-x:hidden}
+main{max-width:420px;margin:auto;padding:20px;display:flex;flex-direction:column;gap:14px;animation:flipIn .6s ease-out 2.8s backwards}
+.logo{width:110px;align-self:center}
+.photo{width:100%;height:360px;object-fit:cover;border-radius:16px}
+.box{background:var(--cream);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:28px}
+.row{display:flex;gap:10px}
+button,.btn{flex:1;min-height:52px;border:0;border-radius:12px;font:700 16px 'DM Sans',sans-serif;background:var(--plat);color:var(--ox);display:flex;align-items:center;justify-content:center;text-decoration:none}
+.dark{background:var(--ox);color:var(--cream)}
+.box a{display:block;padding:8px 0;color:var(--green);overflow-wrap:anywhere}
+#intro{position:fixed;inset:0;background:var(--ox);z-index:9;overflow:hidden;animation:flipOut .6s ease-in 2.2s forwards}
+#intro img{position:absolute;left:50%;width:min(72vw,320px);margin-left:calc(min(72vw,320px)/-2);border-radius:14px;box-shadow:0 10px 30px #0008;animation:fall 1s ease-out backwards}
+#intro img:nth-child(1){top:12%;rotate:-14deg}
+#intro img:nth-child(2){top:39%;rotate:9deg;animation-delay:.3s}
+#intro img:nth-child(3){top:66%;rotate:-6deg;animation-delay:.6s}
+@keyframes fall{from{translate:0 -100vh}}
+@keyframes flipOut{to{transform:perspective(1200px) rotateY(90deg);visibility:hidden}}
+@keyframes flipIn{from{transform:perspective(1200px) rotateY(-90deg)}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}main{animation:none}}
+#qr{display:none}
+</style>
+</head>
+<body>
+<div id="intro"><img src="cover.jpg" alt=""><img src="cover.jpg" alt=""><img src="cover.jpg" alt=""></div>
+
+<main>
+  <img class="logo" src="logo.jpg" alt="MTC Network">
+  <img class="photo" src="photo.jpg" alt="" onerror="this.remove()">
+  <div class="box"><h1 id="name"></h1><div id="role"></div></div>
+  <div class="row">
+    <button id="save">Save contact</button>
+    <button class="dark" onclick="alert('Exchange contact is coming soon.')">Exchange contact</button>
+  </div>
+  <div class="box">
+    <a id="email"></a>
+    <a id="web"></a>
+  </div>
+  <div class="row">
+    <a class="btn" id="call">Call</a>
+    <button class="dark" id="image">Save card as image</button>
+  </div>
+</main>
+<div id="qr"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const ME = {
+  first: 'Chloe',
+  last: 'Alafegha-Quakumey',
+  role: 'Producer',
+  org: 'MTC Network',
+  email: 'you@example.com',
+  website: 'www.example.com',
+  phone: '+233 00 000 0000'
+};
+
+const $ = id => document.getElementById(id);
+const FULL = ME.first + ' ' + ME.last;
+const PAGE = location.origin + location.pathname;
+const site = 'https://' + ME.website.replace(/^https?:\/\//, '');
+
+$('name').textContent = FULL;
+$('role').textContent = ME.role + ' · ' + ME.org;
+$('email').textContent = ME.email;
+$('email').href = 'mailto:' + ME.email;
+$('web').textContent = ME.website;
+$('web').href = site;
+$('call').href = 'tel:' + ME.phone.replace(/\s/g, '');
+
+function download(blob, filename) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+$('save').onclick = () => {
+  const vcf = ['BEGIN:VCARD', 'VERSION:3.0',
+    `N:${ME.last};${ME.first};;;`, `FN:${FULL}`,
+    `ORG:${ME.org}`, `TITLE:${ME.role}`,
+    `TEL;TYPE=CELL:${ME.phone}`, `EMAIL:${ME.email}`,
+    `URL:${site}`, `URL:${PAGE}`, 'END:VCARD'].join('\r\n');
+  download(new Blob([vcf], {type: 'text/vcard'}), 'contact.vcf');
+};
+
+// Draws the two-sided card: pattern on the left, details on the right
+function drawCard() {
+  const c = document.createElement('canvas');
+  c.width = 1512; c.height = 834;
+  const g = c.getContext('2d');
+  const G = '#386642', C = '#FFEBCC', P = '#CADEDF', O = '#1D2729', W = '#fff';
+  const rect = (x, y, w, h, f) => { g.fillStyle = f; g.fillRect(x, y, w, h); };
+  rect(0, 0, 1512, 834, O);
+
+  // Frame and triangle borders
+  rect(51, 53, 518, 746, W);
+  rect(55, 105, 510, 636, O);
+  [100, 794].forEach(base => {
+    g.fillStyle = O;
+    for (let x = 57; x < 550; x += 51) {
+      g.beginPath(); g.moveTo(x, base); g.lineTo(x + 23, base - 43); g.lineTo(x + 46, base); g.fill();
+    }
+  });
+
+  // Afrihaus grid: [shape, row, colour]
+  const A = [['d',0,G],['u',1,C],['t',2,W],['d',4,C],['u',5,G],['t',6,W],['d',8,G],['u',9,C]];
+  const B = [['d',0,C],['c',1,P],['u',3,C],['c',4,P],['d',6,G],['c',7,P],['u',9,G]];
+  [A, B, A, B].forEach((col, i) => col.forEach(([s, r, f]) => {
+    const x = 73 + i * 120, y = 125 + r * 60, m = x + 60;
+    g.fillStyle = f; g.beginPath();
+    if (s === 'd') g.arc(m, y, 60, 0, Math.PI);
+    if (s === 'u') g.arc(m, y + 60, 60, Math.PI, 2 * Math.PI);
+    if (s === 'c') g.arc(m, y + 60, 60, 0, 2 * Math.PI);
+    if (s === 't') { g.moveTo(x, y + 120); g.lineTo(m, y); g.lineTo(x + 120, y + 120); }
+    g.fill();
+  }));
+
+  // Details
+  const text = (t, x, y, size, max, align = 'left', f = C) => {
+    g.fillStyle = f; g.textAlign = align;
+    g.font = `400 ${size}px 'DM Sans', sans-serif`;
+    g.fillText(t, x, y, max);
+  };
+  text(FULL, 1470, 112, 52, 800, 'right');
+  text(ME.role, 1470, 200, 40, 800, 'right');
+  text(ME.email, 700, 528, 32, 330);
+  text(ME.website, 700, 648, 32, 330);
+  text(ME.phone, 700, 764, 32, 330);
+
+  // QR code back to this page
+  new QRCode($('qr'), {text: PAGE, width: 380, height: 380, correctLevel: QRCode.CorrectLevel.M});
+  rect(1050, 356, 424, 424, W);
+  g.drawImage($('qr').querySelector('canvas'), 1072, 378, 380, 380);
+  return c;
+}
+
+// Prepare the image early so the phone's share sheet opens on tap
+let cardBlob;
+document.fonts.load("400 40px 'DM Sans'")
+  .catch(() => {})
+  .then(() => drawCard().toBlob(b => cardBlob = b, 'image/png'));
+
+$('image').onclick = async () => {
+  if (!cardBlob) return;
+  const file = new File([cardBlob], 'mtc-card.png', {type: 'image/png'});
+  if (navigator.canShare && navigator.canShare({files: [file]})) {
+    try { await navigator.share({files: [file]}); } catch (e) {}
+  } else {
+    download(cardBlob, file.name);
+  }
+};
+</script>
+</body>
+</html>
