@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MTC Network</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F2F3F5;color:#1D2729;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+main{width:100%;max-width:480px;background:#fff;border:1px solid #E0E2E6;border-radius:20px;box-shadow:0 12px 32px #0000001f;animation:flipIn .6s ease-out 2.8s backwards}
+.photo{display:block;width:calc(100% - 32px);margin:16px;aspect-ratio:1;object-fit:cover;padding:7px;border:2px solid #CADEDF;border-radius:16px}
+.info{padding:8px 20px 24px;display:flex;flex-direction:column;gap:24px}
+.head{text-align:right}
+h1{margin:0 0 6px;font-size:26px;font-weight:400}
+.role{font-weight:700;color:#386642}
+.details a,.details div{display:block;padding:8px 0;color:#1D2729;text-decoration:none;overflow-wrap:anywhere}
+.buttons{display:flex;flex-direction:column;gap:12px}
+button{min-height:50px;border:0;border-radius:40px;background:#386642;color:#fff;font:400 16px 'DM Sans',sans-serif}
+
+/* Wide screens */
+@media (orientation:landscape){
+  main{container-type:inline-size;max-width:min(1050px,calc((100vh - 32px) * 1.75));aspect-ratio:1050/600;display:flex}
+  .photo{flex:none;width:38cqw;height:49cqw;aspect-ratio:auto;margin:auto 0 auto 4cqw;padding:.8cqw}
+  .info{flex:1;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;column-gap:1cqw;padding:6cqw 4cqw 6cqw 3cqw}
+  .head{grid-column:1 / -1}
+  h1{font-size:3.6cqw}
+  .role{font-size:2.3cqw}
+  .details{font-size:1.8cqw}
+  .details a,.details div{padding:.9cqw 0}
+  .buttons{width:19cqw;justify-content:space-between;gap:0;padding:.5cqw 0}
+  button{min-height:0;height:4.6cqw;font-size:1.55cqw}
+}
+
+#intro{position:fixed;inset:0;background:#1D2729;z-index:9;overflow:hidden;animation:flipOut .6s ease-in 2.2s forwards}
+#intro img{position:absolute;left:50%;width:min(80vw,360px);margin-left:calc(min(80vw,360px)/-2);border-radius:14px;box-shadow:0 10px 30px #0008;animation:fall 1s ease-out backwards}
+#intro img:nth-child(1){top:12%;rotate:-14deg}
+#intro img:nth-child(2){top:39%;rotate:9deg;animation-delay:.3s}
+#intro img:nth-child(3){top:66%;rotate:-6deg;animation-delay:.6s}
+@keyframes fall{from{translate:0 -100vh}}
+@keyframes flipOut{to{transform:perspective(1200px) rotateY(90deg);visibility:hidden}}
+@keyframes flipIn{from{transform:perspective(1200px) rotateY(-90deg)}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}main{animation:none}}
+#qr{display:none}
+/* Contact icons */
+#email,#web,#call,#address{display:flex;align-items:center;gap:.6em}
+#email::before,#web::before,#call::before,#address::before{content:"";flex:none;width:1.15em;height:1.15em;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+#email{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 5h18v14H3zM3 6l9 7 9-7'/%3E%3C/svg%3E")}
+#web{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='9'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E")}
+#call{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z'/%3E%3C/svg%3E")}
+#address{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z'/%3E%3Ccircle cx='12' cy='9' r='2.5'/%3E%3C/svg%3E")}
+/* Left-align name and role on upright screens */
+@media (orientation:portrait){
+  .head{text-align:left}
+}
+</style>
+</head>
+<body>
+<div id="intro"><img src="../cover.jpg" alt=""><img src="../cover.jpg" alt=""><img src="../cover.jpg" alt=""></div>
+
+<main>
+  <img class="photo" src="photo1.jpg" alt="">
+  <div class="info">
+    <div class="head"><h1 id="name"></h1><div class="role" id="role"></div></div>
+    <div class="details">
+      <a id="email"></a>
+      <a id="web"></a>
+      <a id="call"></a>
+      <div id="address"></div>
+    </div>
+    <div class="buttons">
+      <button id="save">Save contact</button>
+      <button id="exchange">Exchange contact</button>
+      <button id="image">Save card as image</button>
+    </div>
+  </div>
+</main>
+<div id="qr"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const ME = {
+  first: 'Bright',
+  last: 'Hamenu',
+  role: 'General Manager',
+  org: 'MTC Network',
+  email: 'bright@mtc-network.com',
+  website: 'www.mtc-network.com',
+  phone: '+233257423207',
+  address: '14 Jungle Avenue, East Legon'
+};
+const TAGLINE = 'Your home for family transformation…';
+
+const $ = id => document.getElementById(id);
+const FULL = ME.first + ' ' + ME.last;
+const PAGE = location.origin + location.pathname;
+const site = 'https://' + ME.website.replace(/^https?:\/\//, '');
+
+$('name').textContent = FULL;
+$('role').textContent = ME.role + ' | ' + ME.org;
+$('email').textContent = ME.email;
+$('email').href = 'mailto:' + ME.email;
+$('web').textContent = ME.website;
+$('web').href = site + '/about';
+$('call').textContent = ME.phone;
+$('call').href = 'tel:' + ME.phone.replace(/\s/g, '');
+$('address').textContent = ME.address;
+
+function download(blob, filename) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+$('save').onclick = () => {
+  const vcf = ['BEGIN:VCARD', 'VERSION:3.0',
+    `N:${ME.last};${ME.first};;;`, `FN:${FULL}`,
+    `ORG:${ME.org}`, `TITLE:${ME.role}`,
+    `TEL;TYPE=CELL:${ME.phone}`, `EMAIL:${ME.email}`,
+    `ADR;TYPE=WORK:;;${ME.address.replace(/,/g, '\\,')};;;;`,
+    `URL:${site}`, `URL:${PAGE}`, 'END:VCARD'].join('\r\n');
+  download(new Blob([vcf], {type: 'text/vcard'}), 'contact.vcf');
+};
+
+// Card image: drawn in code with brand colours and DM Sans
+let cardBlob;
+const logo = new Image();
+logo.src = '../logo.jpg';
+
+async function buildCard() {
+  await Promise.all([
+    logo.decode(),
+    document.fonts.load("400 40px 'DM Sans'"),
+    document.fonts.load("700 40px 'DM Sans'")
+  ]);
+
+  const c = document.createElement('canvas');
+  c.width = 2100; c.height = 1200;
+  const g = c.getContext('2d');
+  g.scale(2, 2); // draw on a 1050 x 600 layout
+
+  const text = (t, x, y, size, max, weight = 400, align = 'left', colour = '#1D2729') => {
+    g.fillStyle = colour;
+    g.textAlign = align;
+    g.font = `${weight} ${size}px 'DM Sans', sans-serif`;
+    g.fillText(t, x, y, max);
+  };
+
+  // Green panel with logo and tagline
+  g.fillStyle = '#386642';
+  g.fillRect(0, 0, 441, 600);
+  g.drawImage(logo, -84, 0, 601, 601);
+  g.fillStyle = '#fff';
+  g.fillRect(441, 0, 609, 600);
+  text(TAGLINE, 220, 537, 21, 400, 400, 'center', '#FFEBCC');
+
+  // Details
+  text(FULL, 1019, 96, 40, 540, 400, 'right');
+  text(ME.role, 1014, 144, 26, 540, 700, 'right');
+    // Contact details with icons
+  const icons = [
+    'M3 5h18v14H3zM3 6l9 7 9-7',
+    'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12a4 9 0 1 0 8 0a4 9 0 1 0-8 0M3 12h18',
+    'M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z',
+    'M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12zM9.5 9a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0'
+  ];
+  [[ME.email, 357, 270], [ME.website, 421, 270], [ME.phone, 483, 270], [ME.address, 537, 510]]
+    .forEach(([value, y, max], i) => {
+      g.save();
+      g.translate(476, y - 17);
+      g.scale(20 / 24, 20 / 24);
+      g.strokeStyle = '#1D2729';
+      g.lineWidth = 2;
+      g.lineJoin = 'round';
+      g.stroke(new Path2D(icons[i]));
+      g.restore();
+      text(value, 508, y, 21, max);
+    });
+  // QR code back to this page
+  new QRCode($('qr'), {text: PAGE, width: 392, height: 392, correctLevel: QRCode.CorrectLevel.M});
+  g.drawImage($('qr').querySelector('canvas'), 800, 283, 196, 196);
+
+  c.toBlob(b => cardBlob = b, 'image/png');
+}
+buildCard().catch(e => console.error('Card image failed', e));
+
+$('image').onclick = async () => {
+  if (!cardBlob) return;
+  const file = new File([cardBlob], 'mtc-card.png', {type: 'image/png'});
+  if (navigator.canShare && navigator.canShare({files: [file]})) {
+    try { await navigator.share({files: [file]}); } catch (e) {}
+  } else {
+    download(cardBlob, file.name);
+  }
+};
+</script>
+<style>
+dialog{width:min(92vw,420px);border:0;border-radius:20px;padding:22px;color:#1D2729}
+dialog::backdrop{background:#1D2729cc}
+#form{display:flex;flex-direction:column;gap:10px}
+#form input,#form textarea{font:400 16px 'DM Sans',sans-serif;padding:12px;border:2px solid #CADEDF;border-radius:10px}
+#form button{min-height:48px;height:auto;font-size:16px}
+#form .trap{display:none}
+</style>
+
+<dialog id="popup">
+  <form id="form">
+    <strong>Share your details with me</strong>
+    <input name="name" placeholder="Name" required>
+    <input name="contact" placeholder="Phone number or email" required>
+    <input name="org" placeholder="Organisation">
+    <input name="role" placeholder="Role">
+    <textarea name="message" placeholder="Message (optional)" rows="3"></textarea>
+    <input class="trap" name="company_url" tabindex="-1" autocomplete="off">
+    <div id="status" role="status"></div>
+    <button id="send">Send</button>
+    <button type="button" id="close">Close</button>
+  </form>
+</dialog>
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzIIOV2xFTTSF-WGv0kmP8yftipt30QfRJHUTtqdvR69JZNJ_GDXv4AaIOzFVoY3vZbJw/exec';
+
+$('exchange').onclick = () => { $('status').textContent = ''; $('popup').showModal(); };
+$('close').onclick = () => $('popup').close();
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  $('send').disabled = true;
+  $('status').textContent = 'Sending…';
+  try {
+    const r = await fetch(SCRIPT_URL, {method: 'POST', body: new URLSearchParams(new FormData($('form')))});
+    if (!(await r.json()).ok) throw new Error();
+    $('form').reset();
+    $('status').textContent = 'Thank you, your details were sent.';
+  } catch (err) {
+    $('status').textContent = 'That didn’t send. Please try again.';
+  }
+  $('send').disabled = false;
+};
+</script>
+</body>
+</html>
