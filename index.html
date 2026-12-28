@@ -66,7 +66,7 @@ button{min-height:50px;border:0;border-radius:40px;background:#386642;color:#fff
     </div>
     <div class="buttons">
       <button id="save">Save contact</button>
-      <button onclick="alert('Exchange contact is coming soon.')">Exchange contact</button>
+      <button id="exchange">Exchange contact</button>
       <button id="image">Save card as image</button>
     </div>
   </div>
@@ -191,6 +191,51 @@ $('image').onclick = async () => {
   } else {
     download(cardBlob, file.name);
   }
+};
+</script>
+<style>
+dialog{width:min(92vw,420px);border:0;border-radius:20px;padding:22px;color:#1D2729}
+dialog::backdrop{background:#1D2729cc}
+#form{display:flex;flex-direction:column;gap:10px}
+#form input,#form textarea{font:400 16px 'DM Sans',sans-serif;padding:12px;border:2px solid #CADEDF;border-radius:10px}
+#form button{min-height:48px;height:auto;font-size:16px}
+#form .trap{display:none}
+</style>
+
+<dialog id="popup">
+  <form id="form">
+    <strong>Share your details with me</strong>
+    <input name="name" placeholder="Name" required>
+    <input name="contact" placeholder="Phone number or email" required>
+    <input name="org" placeholder="Organisation">
+    <input name="role" placeholder="Role">
+    <textarea name="message" placeholder="Message (optional)" rows="3"></textarea>
+    <input class="trap" name="company_url" tabindex="-1" autocomplete="off">
+    <div id="status" role="status"></div>
+    <button id="send">Send</button>
+    <button type="button" id="close">Close</button>
+  </form>
+</dialog>
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzIIOV2xFTTSF-WGv0kmP8yftipt30QfRJHUTtqdvR69JZNJ_GDXv4AaIOzFVoY3vZbJw/exec';
+
+$('exchange').onclick = () => { $('status').textContent = ''; $('popup').showModal(); };
+$('close').onclick = () => $('popup').close();
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  $('send').disabled = true;
+  $('status').textContent = 'Sending…';
+  try {
+    const r = await fetch(SCRIPT_URL, {method: 'POST', body: new URLSearchParams(new FormData($('form')))});
+    if (!(await r.json()).ok) throw new Error();
+    $('form').reset();
+    $('status').textContent = 'Thank you, your details were sent.';
+  } catch (err) {
+    $('status').textContent = 'That didn’t send. Please try again.';
+  }
+  $('send').disabled = false;
 };
 </script>
 </body>
